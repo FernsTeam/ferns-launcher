@@ -1,0 +1,11 @@
+# Builds the programs on GitHub's own machine and shows their hashes in the log.
+name: build
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: powershell -ExecutionPolicy Bypass -File build.ps1
